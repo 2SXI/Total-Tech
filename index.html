@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Total Tech (Pvt) Ltd | Scientific, Medical & Industrial Suppliers Zimbabwe</title>
+    <meta name="description" content="Premium suppliers of medical, mining, and laboratory equipment, glassware, high-purity chemicals, and expert technical calibration services in Harare, Zimbabwe.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        techBlue: '#006cc9',
+                        techRed: '#ff0000',
+                        slateDark: '#0B0F19',
+                        slateGlass: 'rgba(15, 23, 42, 0.75)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for custom animations/glassmorphism -->
+    <style>
+        .glass-header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .dark-glass {
+            background: rgba(11, 15, 25, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .reveal-element {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-element.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .scrollbar-hidden::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hidden {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-[#FAFAFC] text-slate-800 font-sans overflow-x-hidden selection:bg-techBlue/10 selection:text-techBlue">
+
+    <!-- Floating Contact Actions -->
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col gap-3">
+        <!-- WhatsApp Quick Connect -->
+        <a href="https://wa.me/263775998609" target="_blank" rel="noopener noreferrer" class="bg-[#25D366] hover:bg-[#20ba5a] text-white p-4 rounded-full shadow-lg transition-transform duration-300 hover:scale-110 flex items-center justify-center group" aria-label="Chat on WhatsApp">
+            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.262 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.97C16.528 2.017 14.067 1.0 11.993 1.0c-5.447 0-9.873 4.372-9.877 9.802-.002 1.758.463 3.473 1.346 4.985L2.433 21.67l6.096-1.6c1.554.852 3.12 1.274 4.118.084z"/>
+            </svg>
+            <span class="absolute right-16 bg-slate-900 text-white text-xs px-3 py-1.5 rounded-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap pointer-events-none shadow">Quick Support (WhatsApp)</span>
+        </a>
+    </div>
+
+    <!-- Sticky Navigation Bar -->
+    <header class="fixed top-0 left-0 w-full z-40 border-b border-slate-200/50 glass-header transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <!-- Brand Logo Mark & Logotype -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="relative w-10 h-10 flex-shrink-0">
+                    <svg class="w-full h-full transition-transform duration-500 group-hover:rotate-12" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Blue T (Back-Right) -->
+                        <path d="M34 15H76V30H62V75H48V30H34V15Z" fill="#006cc9"/>
+                        <!-- Red T (Front-Left) -->
+                        <path d="M15 36H66V51H48V86H33V51H15V36Z" fill="#ff0000"/>
+                    </svg>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-bold text-lg leading-tight tracking-tight text-slate-900">TOTAL TECH</span>
+                    <span class="text-[10px] uppercase tracking-[0.2em] text-slate-500 font-semibold">(PVT) LTD</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="#about" class="text-sm font-medium text-slate-600 hover:text-techBlue transition-colors">About Us</a>
+                <a href="#solutions" class="text-sm font-medium text-slate-600 hover:text-techBlue transition-colors">Solutions</a>
+                <a href="#services" class="text-sm font-medium text-slate-600 hover:text-techBlue transition-colors">Calibration Lab</a>
+                <a href="#showcase" class="text-sm font-medium text-slate-600 hover:text-techBlue transition-colors">Catalog</a>
+                <a href="#faq" class="text-sm font-medium text-slate-600 hover:text-techBlue transition-colors">FAQ</a>
+            </nav>
+
+            <!-- Navigation Actions -->
+            <div class="hidden md:flex items-center gap-4">
+                <a href="tel:+263773799385" class="text-sm font-semibold text-slate-700 hover:text-techBlue transition-colors flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                    +263 77 379 9385
+                </a>
+                <a href="#quote-builder" class="bg-techBlue text-white hover:bg-blue-700 text-sm font-semibold px-5 py-2.5 rounded-lg transition-all duration-300 shadow-md shadow-techBlue/15 hover:shadow-lg">
+                    Build Quote
+                </a>
+            </div>
+
+            <!-- Mobile Hamburger Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-slate-800 focus:outline-none" aria-label="Toggle Navigation Menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Nav Menu -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-20 left-0 w-full bg-white border-b border-slate-200 px-6 py-8 flex flex-col gap-6 shadow-xl transition-all duration-300">
+            <a href="#about" class="text-base font-medium text-slate-700 hover:text-techBlue transition-colors">About Us</a>
+            <a href="#solutions" class="text-base font-medium text-slate-700 hover:text-techBlue transition-colors">Solutions</a>
+            <a href="#services" class="text-base font-medium text-slate-700 hover:text-techBlue transition-colors">Calibration Lab</a>
+            <a href="#showcase" class="text-base font-medium text-slate-700 hover:text-techBlue transition-colors">Catalog</a>
+            <a href="#faq" class="text-base font-medium text-slate-700 hover:text-techBlue transition-colors">FAQ</a>
+            <div class="h-px bg-slate-100 my-2"></div>
+            <a href="tel:+263773799385" class="text-base font-semibold text-slate-800 flex items-center gap-3">
+                <svg class="w-5 h-5 text-techBlue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                +263 77 379 9385
+            </a>
+            <a href="#quote-builder" class="bg-techBlue text-white hover:bg-blue-700 text-center font-semibold py-3.5 rounded-lg transition-all shadow-md">
+                Build Quote Request
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-36 pb-20 md:pt-48 md:pb-32 overflow-hidden bg-gradient-to-b from-blue-50/40 via-white to-transparent">
+        <!-- Ambient glowing backdrops -->
+        <div class="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-blue-200/40 blur-3xl pointer-events-none"></div>
+        <div class="absolute top-20 right-0 w-96 h-96 rounded-full bg-red-100/30 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                <!-- Hero Core Copywriting -->
+                <div class="lg:col-span-7 flex flex-col items-start">
+                    <div class="inline-flex items-center gap-2 bg-white border border-slate-200 px-4 py-1.5 rounded-full shadow-sm mb-6">
+                        <span class="w-2 h-2 rounded-full bg-techBlue animate-pulse"></span>
+                        <span class="text-xs uppercase tracking-wider text-slate-600 font-bold">Trusted Since 1994</span>
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-950 leading-tight tracking-tight mb-6">
+                        Precision Engineered for <span class="text-transparent bg-clip-text bg-gradient-to-r from-techBlue to-blue-500">Scientific & Industrial</span> Excellence
+                    </h1>
+                    
+                    <p class="text-lg text-slate-600 leading-relaxed max-w-xl mb-8">
+                        Total Tech delivers advanced laboratory systems, diagnostic equipment, high-purity chemicals, and metrology services to Zimbabwe's leading research, mining, medical, and agricultural institutions.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+                        <a href="#quote-builder" class="bg-techBlue text-white hover:bg-blue-700 font-semibold px-8 py-4 rounded-xl transition-all shadow-lg shadow-techBlue/25 hover:shadow-xl hover:shadow-techBlue/35 text-center flex items-center justify-center gap-2">
+                            Request Quote
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </a>
+                        <a href="#services" class="bg-white border border-slate-200 hover:border-slate-300 text-slate-700 font-semibold px-8 py-4 rounded-xl transition-all shadow-sm hover:shadow text-center flex items-center justify-center gap-2">
+                            Calibration Laboratory
+                        </a>
+                    </div>
+
+                    <!-- Highlight Badges -->
+                    <div class="mt-12 grid grid-cols-3 gap-6 w-full pt-8 border-t border-slate-200/60">
+                        <div>
+                            <p class="text-3xl font-extrabold text-slate-900" id="counter-years">30+</p>
+                            <p class="text-xs text-slate-500 font-medium uppercase tracking-wider mt-1">Years Active</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-extrabold text-slate-900" id="counter-inst">2k+</p>
+                            <p class="text-xs text-slate-500 font-medium uppercase tracking-wider mt-1">Clients Served</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-extrabold text-slate-900" id="counter-cal">15k+</p>
+                            <p class="text-xs text-slate-500 font-medium uppercase tracking-wider mt-1">Instruments Calibrated</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Interactive Visual Panel -->
+                <div class="lg:col-span-5 relative w-full flex justify-center">
+                    <div class="relative w-full max-w-md">
+                        <!-- Red/Blue accent glow elements -->
+                        <div class="absolute -inset-1 rounded-2xl bg-gradient-to-r from-techBlue to-techRed opacity-20 blur-xl"></div>
+                        
+                        <!-- High Fidelity Hero Card Image representation -->
+                        <div class="relative bg-white border border-slate-100 rounded-2xl shadow-2xl p-4 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1579154204601-01588f351167?auto=format&fit=crop&w=800&q=80" alt="High Tech Diagnostics and Scientific Analysis" class="w-full h-80 object-cover rounded-xl mb-4" />
+                            
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="p-2 bg-blue-50 text-techBlue rounded-lg">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-bold text-slate-950">Accredited Equipment</p>
+                                        <p class="text-xs text-slate-500">ISO Standard Complying</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-semibold bg-green-50 text-green-700 px-2.5 py-1 rounded-full">Certified</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Mini glass diagnostic info layout overlay -->
+                        <div class="absolute -bottom-6 -left-6 bg-slateDark/95 text-white p-4 rounded-xl shadow-xl max-w-xs flex items-start gap-3 border border-slate-800 backdrop-blur-md hidden sm:flex">
+                            <span class="flex-shrink-0 w-3 h-3 bg-red-500 rounded-full animate-ping mt-1.5"></span>
+                            <div>
+                                <p class="text-xs text-slate-400 font-medium">ON-SITE SUPPORT</p>
+                                <p class="text-sm font-semibold text-white mt-0.5 leading-snug">Expert Calibration &amp; Field Repair Service Team</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 border-t border-slate-100 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80" alt="Scientific Research Technician" class="rounded-2xl shadow-xl w-full object-cover h-[450px]">
+                    <div class="absolute -bottom-6 -right-6 w-48 h-48 bg-gradient-to-tr from-techBlue to-blue-400 rounded-2xl -z-10 opacity-10"></div>
+                </div>
+
+                <div class="flex flex-col">
+                    <span class="text-xs uppercase tracking-[0.2em] text-techBlue font-bold mb-3">Our Corporate Profile</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight mb-6">Serving Zimbabwe's Medical, Mining &amp; Scientific Sectors Since 1994</h2>
+                    <p class="text-slate-600 leading-relaxed mb-6">
+                        From our head office in Harare, Total Tech (Pvt) Ltd has grown to become one of the country's premium supply-line authorities for industrial and scientific instrumentation. We bridge global innovation with localized technical support.
+                    </p>
+                    <p class="text-slate-600 leading-relaxed mb-8">
+                        We represent prominent international manufacturing partners, delivering high-tier clinical diagnostic systems, specialized mining chemical reagents, and professional grade lab glassware directly to critical industrial, agricultural, and pathology units.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="flex items-start gap-4">
+                            <div class="p-2.5 bg-blue-50 text-techBlue rounded-xl">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900">Harare HQ Inventory</h4>
+                                <p class="text-sm text-slate-500">Fully stocked warehouse in Pomona for rapid supply chains.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="p-2.5 bg-red-50 text-techRed rounded-xl">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900">Direct Delivery</h4>
+                                <p class="text-sm text-slate-500">Scheduled supply distribution throughout Zimbabwe's provinces.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industry Solutions Section -->
+    <section id="solutions" class="py-24 bg-[#F3F4F6] border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-xs uppercase tracking-[0.2em] text-techBlue font-bold">Solutions Showcase</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Specialized Products For Essential Fields</h2>
+                <p class="text-slate-600 mt-4">We specialize in sourcing, verifying, and distributing tier-one industrial systems alongside complete physical consumables.</p>
+            </div>
+
+            <!-- Solutions Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Solutions Card 1 -->
+                <div class="group bg-white rounded-2xl border border-slate-200/60 p-6 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-40 rounded-xl overflow-hidden mb-6">
+                            <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=400&q=80" alt="Laboratory Diagnostics" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/40 to-transparent"></div>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-950 mb-2">Laboratory Diagnostics</h3>
+                        <p class="text-sm text-slate-500 leading-relaxed mb-6">Precision balances, spectrophotometers, incubators, laboratory refrigeration, and standard analyzers.</p>
+                    </div>
+                    <button onclick="prepopulateQuote('laboratory')" class="text-techBlue font-semibold text-sm inline-flex items-center gap-1.5 hover:text-blue-700">
+                        Inquire Category 
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    </button>
+                </div>
+
+                <!-- Solutions Card 2 -->
+                <div class="group bg-white rounded-2xl border border-slate-200/60 p-6 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-40 rounded-xl overflow-hidden mb-6">
+                            <img src="https://images.unsplash.com/photo-1607619056574-7b8d304f3c6f?auto=format&fit=crop&w=400&q=80" alt="Chemicals &amp; Consumables" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/40 to-transparent"></div>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-950 mb-2">Chemicals &amp; Reagents</h3>
+                        <p class="text-sm text-slate-500 leading-relaxed mb-6">High-purity standards, testing chemicals, metallurgical reagents, assay fluxes, and mining grade chemicals.</p>
+                    </div>
+                    <button onclick="prepopulateQuote('chemicals')" class="text-techBlue font-semibold text-sm inline-flex items-center gap-1.5 hover:text-blue-700">
+                        Inquire Category 
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    </button>
+                </div>
+
+                <!-- Solutions Card 3 -->
+                <div class="group bg-white rounded-2xl border border-slate-200/60 p-6 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-40 rounded-xl overflow-hidden mb-6">
+                            <img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&w=400&q=80" alt="Mining &amp; Metallurgy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/40 to-transparent"></div>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-950 mb-2">Mining &amp; Heavy Industry</h3>
+                        <p class="text-sm text-slate-500 leading-relaxed mb-6">Sample prep systems, physical mineral sorting devices, furnaces, analytical balances, and safety apparatus.</p>
+                    </div>
+                    <button onclick="prepopulateQuote('industrial')" class="text-techBlue font-semibold text-sm inline-flex items-center gap-1.5 hover:text-blue-700">
+                        Inquire Category 
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    </button>
+                </div>
+
+                <!-- Solutions Card 4 -->
+                <div class="group bg-white rounded-2xl border border-slate-200/60 p-6 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-40 rounded-xl overflow-hidden mb-6">
+                            <img src="https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?auto=format&fit=crop&w=400&q=80" alt="Lab Glassware &amp; Vessels" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/40 to-transparent"></div>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-950 mb-2">Scientific Glassware</h3>
+                        <p class="text-sm text-slate-500 leading-relaxed mb-6">Premium borosilicate glass beakers, analytical flasks, storage vessels, burettes, pipettes, and standard adaptors.</p>
+                    </div>
+                    <button onclick="prepopulateQuote('glassware')" class="text-techBlue font-semibold text-sm inline-flex items-center gap-1.5 hover:text-blue-700">
+                        Inquire Category 
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calibration & Technical Services (Interactive Deep Dive) -->
+    <section id="services" class="py-24 bg-slateDark text-white overflow-hidden relative">
+        <div class="absolute top-0 right-0 w-80 h-80 rounded-full bg-blue-900/20 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-80 h-80 rounded-full bg-red-900/10 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                
+                <!-- Left Details Info -->
+                <div class="lg:col-span-6 flex flex-col items-start">
+                    <span class="text-xs uppercase tracking-[0.2em] text-techBlue font-bold mb-3">Service &amp; Metrology Unit</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight mb-6">Technical Calibration, Instrument Alignment &amp; Specialized Maintenance</h2>
+                    <p class="text-slate-400 mb-6 leading-relaxed">
+                        Total Tech operates a professional diagnostics workshop and on-site support unit dedicated to scientific calibration. Our certified field engineers repair, align, and certify instrumentation to keep critical diagnostics operational.
+                    </p>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3">
+                            <span class="p-1 bg-techBlue/20 text-techBlue rounded-full">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            </span>
+                            <span class="text-slate-300 font-medium text-sm">Traceable ISO-aligned Certification</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="p-1 bg-techBlue/20 text-techBlue rounded-full">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            </span>
+                            <span class="text-slate-300 font-medium text-sm">Diagnostics for Spectrophotometers &amp; Analytical Balances</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="p-1 bg-techBlue/20 text-techBlue rounded-full">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            </span>
+                            <span class="text-slate-300 font-medium text-sm">Emergency Breakdown Response Countrywide</span>
+                        </li>
+                    </ul>
+
+                    <div class="flex items-center gap-6">
+                        <a href="#quote-builder" class="bg-techBlue text-white hover:bg-blue-700 font-bold px-6 py-3.5 rounded-xl transition-all shadow-lg text-sm">
+                            Schedule Service Call
+                        </a>
+                        <div class="flex items-center gap-3">
+                            <span class="w-2.5 h-2.5 rounded-full bg-green-400 animate-pulse"></span>
+                            <span class="text-xs text-slate-400 font-semibold tracking-wider uppercase">Engineers Active Now</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Technical Planner (Interactive Tool) -->
+                <div class="lg:col-span-6">
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-md shadow-2xl">
+                        <h3 class="text-xl font-bold text-white mb-2">Instrument Service Planner</h3>
+                        <p class="text-xs text-slate-400 mb-6">Estimate expected turnaround times and check service parameters before request dispatch.</p>
+                        
+                        <div class="space-y-4">
+                            <!-- Input Category Select -->
+                            <div>
+                                <label for="calib-category" class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Instrument Classification</label>
+                                <select id="calib-category" class="w-full bg-slate-800 border border-slate-700 rounded-lg py-3 px-4 text-sm text-white focus:outline-none focus:border-techBlue" onchange="calculateCalibrationEstimate()">
+                                    <option value="balance" selected>Analytical Weighing Balance</option>
+                                    <option value="spectro">Spectrophotometer / Colorimeter</option>
+                                    <option value="glass">Class-A Volumetric Glassware Set</option>
+                                    <option value="furnace">Muffle Furnace / Heating Incubator</option>
+                                    <option value="micro">Biological Microscope System</option>
+                                </select>
+                            </div>
+
+                            <!-- Standard or Custom Select -->
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Certification Scope</label>
+                                    <div class="flex gap-2">
+                                        <button id="scope-std" onclick="setScope('standard')" class="flex-1 py-2 text-xs font-semibold rounded-md border border-techBlue bg-techBlue text-white transition-all">
+                                            Standard
+                                        </button>
+                                        <button id="scope-cert" onclick="setScope('certified')" class="flex-1 py-2 text-xs font-semibold rounded-md border border-slate-700 text-slate-400 hover:border-slate-600 transition-all">
+                                            ISO Trace
+                                        </button>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="calib-qty" class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Quantity (Units)</label>
+                                    <input type="number" id="calib-qty" value="1" min="1" class="w-full bg-slate-800 border border-slate-700 rounded-lg py-2 px-3 text-sm text-white focus:outline-none focus:border-techBlue" oninput="calculateCalibrationEstimate()">
+                                </div>
+                            </div>
+
+                            <!-- Display Results Frame -->
+                            <div class="bg-slate-950 rounded-xl p-4 border border-slate-800 flex justify-between items-center mt-6">
+                                <div>
+                                    <p class="text-xs text-slate-500 font-semibold tracking-wider uppercase">Estimated Timeframe</p>
+                                    <p id="est-duration" class="text-lg font-bold text-white mt-1">2-4 Business Days</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-xs text-slate-500 font-semibold tracking-wider uppercase">Estimated Priority</p>
+                                    <p id="est-priority" class="text-lg font-bold text-techBlue mt-1">Standard Lab Queue</p>
+                                </div>
+                            </div>
+
+                            <button onclick="requestThisCalibration()" class="w-full bg-techBlue hover:bg-blue-700 text-white font-bold py-3.5 rounded-xl transition-all shadow-md text-sm mt-4">
+                                Push to Request List
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Showcase Gallery (Filterable) -->
+    <section id="showcase" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <span class="text-xs uppercase tracking-[0.2em] text-techBlue font-bold">Product Showcase</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Instrument Gallery &amp; Supply Lines</h2>
+                </div>
+                <!-- Filter Tabs -->
+                <div class="flex flex-wrap gap-2 mt-6 md:mt-0">
+                    <button onclick="filterGallery('all')" class="gallery-tab-btn active bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-all">All Stock</button>
+                    <button onclick="filterGallery('hardware')" class="gallery-tab-btn bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-lg text-sm font-semibold transition-all">Hardware Systems</button>
+                    <button onclick="filterGallery('glass')" class="gallery-tab-btn bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-lg text-sm font-semibold transition-all">Glassware</button>
+                    <button onclick="filterGallery('chemicals')" class="gallery-tab-btn bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-lg text-sm font-semibold transition-all">Chemical Reagents</button>
+                </div>
+            </div>
+
+            <!-- Gallery Cards Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="gallery-container">
+                <!-- Item 1 -->
+                <div class="gallery-card bg-[#FAFAFC] border border-slate-200/60 rounded-2xl p-5 hover:shadow-lg transition-all duration-300" data-category="hardware">
+                    <div class="relative h-48 rounded-xl overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1581093199616-52c792f96cfb?auto=format&fit=crop&w=400&q=80" alt="Analytical Mass Balances" class="w-full h-full object-cover">
+                    </div>
+                    <span class="text-[10px] uppercase font-bold tracking-wider text-techBlue bg-blue-50 px-2.5 py-1 rounded-full">Precision Hardware</span>
+                    <h4 class="text-lg font-bold text-slate-900 mt-3">Sartorius Analytical Balance Series</h4>
+                    <p class="text-sm text-slate-500 mt-1">Dual-precision laboratory weighing instruments with ISO reporting compliance.</p>
+                    <button onclick="prepopulateItem('Sartorius Analytical Balance')" class="mt-4 text-xs font-semibold text-techBlue hover:text-blue-700 flex items-center gap-1">Add to Quote Inquiry <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg></button>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="gallery-card bg-[#FAFAFC] border border-slate-200/60 rounded-2xl p-5 hover:shadow-lg transition-all duration-300" data-category="glass">
+                    <div class="relative h-48 rounded-xl overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=400&q=80" alt="Volumetric Glassware set" class="w-full h-full object-cover">
+                    </div>
+                    <span class="text-[10px] uppercase font-bold tracking-wider text-techBlue bg-blue-50 px-2.5 py-1 rounded-full">Glassware</span>
+                    <h4 class="text-lg font-bold text-slate-900 mt-3">Pyrex Volumetric Flask Sets</h4>
+                    <p class="text-sm text-slate-500 mt-1">Class-A certified chemical resistant vessels built for precise analytical volume measurements.</p>
+                    <button onclick="prepopulateItem('Pyrex Volumetric Flask Set')" class="mt-4 text-xs font-semibold text-techBlue hover:text-blue-700 flex items-center gap-1">Add to Quote Inquiry <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg></button>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="gallery-card bg-[#FAFAFC] border border-slate-200/60 rounded-2xl p-5 hover:shadow-lg transition-all duration-300" data-category="chemicals">
+                    <div class="relative h-48 rounded-xl overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?auto=format&fit=crop&w=400&q=80" alt="Specialized Reagent bottles" class="w-full h-full object-cover">
+                    </div>
+                    <span class="text-[10px] uppercase font-bold tracking-wider text-techBlue bg-blue-50 px-2.5 py-1 rounded-full">Chemicals &amp; Solvents</span>
+                    <h4 class="text-lg font-bold text-slate-900 mt-3">Sigma-Aldrich Analytical Reagents</h4>
+                    <p class="text-sm text-slate-500 mt-1">High-grade organic solvents and inorganic salts with guaranteed certificate of assay.</p>
+                    <button onclick="prepopulateItem('Sigma-Aldrich Reagent Set')" class="mt-4 text-xs font-semibold text-techBlue hover:text-blue-700 flex items-center gap-1">Add to Quote Inquiry <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Interactive Quote Builder Section -->
+    <section id="quote-builder" class="py-24 bg-[#FAFAFC] border-t border-slate-200">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <span class="text-xs uppercase tracking-[0.2em] text-techBlue font-bold">Direct Procurement</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Build a Procurement Inquiry</h2>
+                <p class="text-slate-600 mt-3">Select your target categories to assemble your formal tender or RFQ specifications.</p>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-xl">
+                <!-- Interactive Selector Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+                    <div>
+                        <label for="builder-category" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Requirement Category</label>
+                        <select id="builder-category" class="w-full bg-[#FAFAFC] border border-slate-200 rounded-xl py-3.5 px-4 text-sm focus:outline-none focus:border-techBlue focus:bg-white transition-all">
+                            <option value="laboratory">Laboratory Instrumentation Supply</option>
+                            <option value="chemicals">Industrial / Mining Chemicals &amp; Reagents</option>
+                            <option value="glassware">Class-A Laboratory Glassware Bundle</option>
+                            <option value="calibration">Technical Calibration &amp; Service Check</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="builder-urgency" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Delivery Urgency</label>
+                        <select id="builder-urgency" class="w-full bg-[#FAFAFC] border border-slate-200 rounded-xl py-3.5 px-4 text-sm focus:outline-none focus:border-techBlue focus:bg-white transition-all">
+                            <option value="standard">Standard Dispatch Schedule</option>
+                            <option value="priority">Express Emergency Sourcing (Critical Path)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Product Request Form Sheet -->
+                <div class="mb-8">
+                    <label for="builder-details" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Details / Specific Part Numbers (e.g. glassware volume, specific reagents)</label>
+                    <textarea id="builder-details" rows="4" placeholder="Enter specifications, quantities, requested brands or specific model references..." class="w-full bg-[#FAFAFC] border border-slate-200 rounded-xl py-3.5 px-4 text-sm focus:outline-none focus:border-techBlue focus:bg-white transition-all"></textarea>
+                </div>
+
+                <!-- Client Contact Block details -->
+                <form id="quote-submission-form" onsubmit="handleInquirySubmission(event)" class="space-y-6 pt-6 border-t border-slate-100">
+                    <h4 class="font-bold text-slate-900 text-base mb-4">Contact &amp; Delivery Parameters</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="contact-name" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Full Name</label>
+                            <input type="text" id="contact-name" required class="w-full bg-[#FAFAFC] border border-slate-200 rounded-xl py-3.5 px-4 text-sm focus:outline-none focus:border-techBlue focus:bg-white transition-all" placeholder="John Doe">
+                        </div>
+                        <div>
+                            <label for="contact-institution" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Institution / Business Name</label>
+                            <input type="text" id="contact-institution" required class="w-full bg-[#FAFAFC] border border-slate-200 rounded-xl py-3.5 px-4 text-sm focus:outline-none focus:border-techBlue focus:bg-white transition-all" placeholder="e.g. Clinical Laboratories Pvt Ltd">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="contact-email" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Email Address</label>
+                            <input type="email" id="contact-email" required class="w-full bg-[#FAFAFC] border border-slate-200 rounded-xl py-3.5 px-4 text-sm focus:outline-none focus:border-techBlue focus:bg-white transition-all" placeholder="procurement@laboratory.co.zw">
+                        </div>
+                        <div>
+                            <label for="contact-phone" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Contact Phone / WhatsApp</label>
+                            <input type="tel" id="contact-phone" required class="w-full bg-[#FAFAFC] border border-slate-200 rounded-xl py-3.5 px-4 text-sm focus:outline-none focus:border-techBlue focus:bg-white transition-all" placeholder="+263 77 379 9385">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-slateDark text-white hover:bg-slate-900 font-bold py-4 rounded-xl transition-all shadow-lg text-sm flex items-center justify-center gap-2">
+                        Submit Procurement Request
+                        <svg class="w-4 h-4 text-techBlue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+                    </button>
+                </form>
+
+                <!-- Success Confirmation Pop Up Drawer -->
+                <div id="form-success-alert" class="hidden mt-6 p-6 bg-green-50 border border-green-200 rounded-xl flex items-start gap-4">
+                    <span class="p-1 bg-green-500 text-white rounded-full mt-0.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    </span>
+                    <div>
+                        <h5 class="font-bold text-green-900 text-sm">Quote Dispatch Received</h5>
+                        <p class="text-xs text-green-700 mt-1">Our sales administration team at 48 Bradfield Rd will construct your official quote and respond shortly.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQs Accordion -->
+    <section id="faq" class="py-24 bg-white border-t border-slate-100">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-xs uppercase tracking-[0.2em] text-techBlue font-bold">Frequently Asked Questions</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Technical Sourcing &amp; Compliance Details</h2>
+            </div>
+
+            <!-- FAQ Accordion Layout -->
+            <div class="space-y-4">
+                <!-- FAQ Item 1 -->
+                <div class="border border-slate-200 rounded-xl overflow-hidden transition-all duration-300">
+                    <button class="w-full flex items-center justify-between p-6 bg-[#FAFAFC] hover:bg-slate-50 text-left" onclick="toggleFaq(this)">
+                        <span class="font-bold text-slate-900 text-sm sm:text-base">Does Total Tech provide international tracking data and chemical quality compliance certificates?</span>
+                        <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-answer hidden p-6 border-t border-slate-100 bg-white">
+                        <p class="text-sm text-slate-600 leading-relaxed">Yes, all chemicals, metallurgical standard materials, and diagnostics supplied by us are delivered with Certificates of Analysis (COA) directly traceable to high-tier manufacturers. Quality compliance documents are attached with every dispatch.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="border border-slate-200 rounded-xl overflow-hidden transition-all duration-300">
+                    <button class="w-full flex items-center justify-between p-6 bg-[#FAFAFC] hover:bg-slate-50 text-left" onclick="toggleFaq(this)">
+                        <span class="font-bold text-slate-900 text-sm sm:text-base">Can your technical metrology team perform on-site calibration at mining sites outside Harare?</span>
+                        <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-answer hidden p-6 border-t border-slate-100 bg-white">
+                        <p class="text-sm text-slate-600 leading-relaxed">Absolutely. We have specialized field vehicles equipped with diagnostic standard calibrators. Our engineering specialists schedule systematic regional maintenance rounds covering Bulawayo, Gweru, Masvingo, Mutare, and primary mining concessions.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="border border-slate-200 rounded-xl overflow-hidden transition-all duration-300">
+                    <button class="w-full flex items-center justify-between p-6 bg-[#FAFAFC] hover:bg-slate-50 text-left" onclick="toggleFaq(this)">
+                        <span class="font-bold text-slate-900 text-sm sm:text-base">What are the normal supply-chain fulfillment times for laboratory glassware?</span>
+                        <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-answer hidden p-6 border-t border-slate-100 bg-white">
+                        <p class="text-sm text-slate-600 leading-relaxed">Standard in-stock borosilicate sets are packed and dispatched from our local warehouses within 24-48 hours. Specialized customs or bespoke configurations are imported and delivered through priority shipping routes.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comprehensive Professional Footer -->
+    <footer class="bg-slateDark text-slate-400 pt-20 pb-10 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-8 mb-16">
+                
+                <!-- Col 1: Corporate Identity -->
+                <div class="lg:col-span-2 flex flex-col items-start">
+                    <a href="#" class="flex items-center gap-3 group mb-6">
+                        <div class="relative w-10 h-10">
+                            <svg class="w-full h-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M34 15H76V30H62V75H48V30H34V15Z" fill="#006cc9"/>
+                                <path d="M15 36H66V51H48V86H33V51H15V36Z" fill="#ff0000"/>
+                            </svg>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-bold text-lg leading-tight tracking-tight text-white">TOTAL TECH</span>
+                            <span class="text-[10px] uppercase tracking-[0.2em] text-slate-500 font-semibold">(PVT) LTD</span>
+                        </div>
+                    </a>
+                    <p class="text-sm leading-relaxed text-slate-400 mb-6 max-w-sm">
+                        High-precision laboratory glassware, diagnostic instrumentation, chemical reagents, and professional alignment services. Sourced globally, certified locally.
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <a href="https://twitter.com/TotaltechPvtLtd" target="_blank" rel="noopener noreferrer" class="p-2.5 bg-slate-900 border border-slate-800 rounded-lg hover:border-techBlue hover:text-white transition-all" aria-label="Follow us on Twitter/X">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Solutions Navigation -->
+                <div>
+                    <h5 class="text-sm font-bold text-white uppercase tracking-wider mb-6">Product Lines</h5>
+                    <ul class="space-y-4 text-sm">
+                        <li><a href="#solutions" class="hover:text-white transition-all">Diagnostic Hardware</a></li>
+                        <li><a href="#solutions" class="hover:text-white transition-all">Chemical Reagents</a></li>
+                        <li><a href="#solutions" class="hover:text-white transition-all">Borosilicate Glassware</a></li>
+                        <li><a href="#solutions" class="hover:text-white transition-all">Mining Lab Supplies</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Services Navigation -->
+                <div>
+                    <h5 class="text-sm font-bold text-white uppercase tracking-wider mb-6">Technical Services</h5>
+                    <ul class="space-y-4 text-sm">
+                        <li><a href="#services" class="hover:text-white transition-all">Calibration Workshop</a></li>
+                        <li><a href="#services" class="hover:text-white transition-all">Field Engineering Maintenance</a></li>
+                        <li><a href="#services" class="hover:text-white transition-all">Instrument Repair</a></li>
+                        <li><a href="#services" class="hover:text-white transition-all">ISO Compliance Audit</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Corporate Info -->
+                <div>
+                    <h5 class="text-sm font-bold text-white uppercase tracking-wider mb-6">HQ Contacts</h5>
+                    <ul class="space-y-4 text-sm leading-relaxed">
+                        <li class="flex items-start gap-2">
+                            <svg class="w-5 h-5 text-techBlue flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            <span>48 Bradfield Rd, Hillside, Harare, Zimbabwe</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-techBlue flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            <a href="mailto:sales@totaltech.co.zw" class="hover:text-white transition-all">sales@totaltech.co.zw</a>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-techBlue flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                            <a href="tel:+263773799385" class="hover:text-white transition-all">+263 77 379 9385</a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Bottom Legal & Certifications Bar -->
+            <div class="pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500">
+                <p>&copy; 2026 Total Tech (Pvt) Ltd. All rights reserved. Registered Supplier in Zimbabwe.</p>
+                <div class="flex items-center gap-6 mt-4 sm:mt-0">
+                    <span>Mon - Fri: 08:00 - 16:30</span>
+                    <a href="#about" class="hover:text-slate-400 transition-colors">Privacy Policy</a>
+                    <a href="#about" class="hover:text-slate-400 transition-colors">Terms of Supply</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Vanilla Javascript Logic Interactivity -->
+    <script>
+        // Hamburger Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            if (mobileMenu.classList.contains('hidden')) {
+                // reset icon state to hamburger
+                menuIcon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+            } else {
+                // change icon state to X (close)
+                menuIcon.setAttribute('d', 'M6 18L18 6M6 6l12 12');
+            }
+        });
+
+        // Hide mobile menu when links are clicked
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+            });
+        });
+
+        // Toggle FAQ Accordion
+        function toggleFaq(buttonElement) {
+            const answerElement = buttonElement.nextElementSibling;
+            const icon = buttonElement.querySelector('svg');
+            
+            answerElement.classList.toggle('hidden');
+            if (answerElement.classList.contains('hidden')) {
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // Product Catalog Filter Mechanism
+        function filterGallery(category) {
+            // Update active tabs styles
+            const tabs = document.querySelectorAll('.gallery-tab-btn');
+            tabs.forEach(tab => {
+                tab.classList.remove('active', 'bg-slate-900', 'text-white');
+                tab.classList.add('bg-slate-100', 'text-slate-700');
+            });
+
+            // Highlight chosen tab
+            const activeEventBtn = event.currentTarget;
+            activeEventBtn.classList.remove('bg-slate-100', 'text-slate-700');
+            activeEventBtn.classList.add('active', 'bg-slate-900', 'text-white');
+
+            const cards = document.querySelectorAll('.gallery-card');
+            cards.forEach(card => {
+                const cardCat = card.getAttribute('data-category');
+                if (category === 'all' || cardCat === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // Auto-scroll Helper & Form Populator functions
+        function prepopulateQuote(categoryValue) {
+            const selectEl = document.getElementById('builder-category');
+            selectEl.value = categoryValue;
+            
+            // Focus details input and scroll smoothly
+            const detailInput = document.getElementById('builder-details');
+            detailInput.value = `Hi Total Tech, please provide pricing information for current inventory under the "${categoryValue.toUpperCase()}" classification. Thank you.`;
+            
+            document.getElementById('quote-builder').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function prepopulateItem(itemName) {
+            const selectEl = document.getElementById('builder-category');
+            // Choose logical category mapping
+            if (itemName.includes('Flask')) {
+                selectEl.value = 'glassware';
+            } else if (itemName.includes('Balance')) {
+                selectEl.value = 'laboratory';
+            } else if (itemName.includes('Sigma')) {
+                selectEl.value = 'chemicals';
+            }
+
+            const detailInput = document.getElementById('builder-details');
+            detailInput.value = `I am interested in acquiring a quote for the following specific supply line:\n- Brand: ${itemName}\n- Quantity Needed: [1 Unit]\n\nPlease include delivery times for Harare/on-site.`;
+            
+            document.getElementById('quote-builder').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Estimator calibration logic
+        let currentScope = 'standard';
+        
+        function setScope(scopeType) {
+            currentScope = scopeType;
+            const stdBtn = document.getElementById('scope-std');
+            const certBtn = document.getElementById('scope-cert');
+            
+            if (scopeType === 'standard') {
+                stdBtn.className = "flex-1 py-2 text-xs font-semibold rounded-md border border-techBlue bg-techBlue text-white transition-all";
+                certBtn.className = "flex-1 py-2 text-xs font-semibold rounded-md border border-slate-700 text-slate-400 hover:border-slate-600 transition-all";
+            } else {
+                certBtn.className = "flex-1 py-2 text-xs font-semibold rounded-md border border-techBlue bg-techBlue text-white transition-all";
+                stdBtn.className = "flex-1 py-2 text-xs font-semibold rounded-md border border-slate-700 text-slate-400 hover:border-slate-600 transition-all";
+            }
+            calculateCalibrationEstimate();
+        }
+
+        function calculateCalibrationEstimate() {
+            const cat = document.getElementById('calib-category').value;
+            const qty = parseInt(document.getElementById('calib-qty').value) || 1;
+            
+            const durationEl = document.getElementById('est-duration');
+            const priorityEl = document.getElementById('est-priority');
+            
+            let baseDays = 3;
+            let queueLevel = "Standard Lab Queue";
+
+            if (cat === 'spectro') {
+                baseDays = 5;
+            } else if (cat === 'furnace') {
+                baseDays = 6;
+            }
+
+            if (currentScope === 'certified') {
+                baseDays += 2;
+                queueLevel = "ISO Certified Laboratory Trace";
+            }
+
+            if (qty > 5) {
+                baseDays += Math.floor(qty / 5);
+            }
+
+            durationEl.innerText = `${baseDays - 1}-${baseDays + 1} Business Days`;
+            priorityEl.innerText = queueLevel;
+        }
+
+        function requestThisCalibration() {
+            const catSelect = document.getElementById('calib-category');
+            const catText = catSelect.options[catSelect.selectedIndex].text;
+            const qty = document.getElementById('calib-qty').value;
+            
+            const selectEl = document.getElementById('builder-category');
+            selectEl.value = 'calibration';
+
+            const detailInput = document.getElementById('builder-details');
+            detailInput.value = `Service Calibration Request:\n- Instrument Type: ${catText}\n- Scope Preference: ${currentScope.toUpperCase()}\n- Unit Count: ${qty}\n\nPlease contact us to confirm schedule arrangements and technical preparation.`;
+            
+            document.getElementById('quote-builder').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Contact Inquiry validation and Success animation trigger
+        function handleInquirySubmission(event) {
+            event.preventDefault();
+            
+            // Client side success indicators
+            const successAlert = document.getElementById('form-success-alert');
+            successAlert.classList.remove('hidden');
+            
+            // Reset input fields securely
+            document.getElementById('quote-submission-form').reset();
+            document.getElementById('builder-details').value = '';
+            
+            // Scroll to base of the component for reading receipt
+            successAlert.scrollIntoView({ behavior: 'smooth' });
+            
+            setTimeout(() => {
+                successAlert.classList.add('hidden');
+            }, 12000);
+        }
+
+        // Dynamic Counters Increment Animation on Load
+        function animateValue(obj, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                obj.innerHTML = Math.floor(progress * (end - start) + start) + (end === 30 ? '+' : (end === 2 ? 'k+' : 'k+'));
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                animateValue(document.getElementById('counter-years'), 0, 30, 2000);
+                animateValue(document.getElementById('counter-inst'), 0, 2, 2000);
+                animateValue(document.getElementById('counter-cal'), 0, 15, 2000);
+            }, 600);
+        });
+    </script>
+</body>
+</html>
